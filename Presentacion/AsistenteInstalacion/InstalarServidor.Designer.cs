@@ -94,9 +94,6 @@ namespace Buman.Presentacion.AsistenteInstalacion
             this.Panel1 = new System.Windows.Forms.Panel();
             this.btnInstalarServidor = new System.Windows.Forms.Button();
             this.timer2 = new System.Windows.Forms.Timer(this.components);
-            this.timer3 = new System.Windows.Forms.Timer(this.components);
-            this.timer4 = new System.Windows.Forms.Timer(this.components);
-            this.TimerCRARINI = new System.Windows.Forms.Timer(this.components);
             this.btnModoProgramador = new System.Windows.Forms.Button();
             this.Panel8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PictureBox7)).BeginInit();
@@ -831,23 +828,8 @@ namespace Buman.Presentacion.AsistenteInstalacion
             // 
             // timer2
             // 
-            this.timer2.Interval = 10;
+            this.timer2.Interval = 250;
             this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
-            // 
-            // timer3
-            // 
-            this.timer3.Interval = 10;
-            this.timer3.Tick += new System.EventHandler(this.timer3_Tick);
-            // 
-            // timer4
-            // 
-            this.timer4.Interval = 10;
-            this.timer4.Tick += new System.EventHandler(this.timer4_Tick);
-            // 
-            // TimerCRARINI
-            // 
-            this.TimerCRARINI.Interval = 10;
-            this.TimerCRARINI.Tick += new System.EventHandler(this.TimerCRARINI_Tick);
             // 
             // btnModoProgramador
             // 
@@ -905,7 +887,6 @@ namespace Buman.Presentacion.AsistenteInstalacion
             ((System.ComponentModel.ISupportInitialize)(this.PictureBox1)).EndInit();
             this.Panel9.ResumeLayout(false);
             this.ResumeLayout(false);
-
         }
 
         #endregion
@@ -973,9 +954,6 @@ namespace Buman.Presentacion.AsistenteInstalacion
         internal System.Windows.Forms.Panel Panel1;
         internal System.Windows.Forms.Button btnInstalarServidor;
         private System.Windows.Forms.Timer timer2;
-        private System.Windows.Forms.Timer timer3;
-        private System.Windows.Forms.Timer timer4;
-        private System.Windows.Forms.Timer TimerCRARINI;
         internal System.Windows.Forms.Button btnModoProgramador;
     }
 }
