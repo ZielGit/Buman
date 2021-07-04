@@ -65,7 +65,6 @@
             this.DataGridViewCheckBoxColumn1 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.TextBox1 = new System.Windows.Forms.TextBox();
             this.btnParallevar = new System.Windows.Forms.Button();
-            this.rptComunicador = new Telerik.ReportViewer.WinForms.ReportViewer();
             this.timerImprimir = new System.Windows.Forms.Timer(this.components);
             this.timerEsc = new System.Windows.Forms.Timer(this.components);
             this.panel1.SuspendLayout();
@@ -356,7 +355,6 @@
             this.Panelbotones.Controls.Add(this.btnVerCuentas);
             this.Panelbotones.Controls.Add(this.panel2);
             this.Panelbotones.Controls.Add(this.btnParallevar);
-            this.Panelbotones.Controls.Add(this.rptComunicador);
             this.Panelbotones.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.Panelbotones.Location = new System.Drawing.Point(0, 418);
             this.Panelbotones.Name = "Panelbotones";
@@ -605,14 +603,6 @@
             this.btnParallevar.Visible = false;
             this.btnParallevar.Click += new System.EventHandler(this.btnParallevar_Click);
             // 
-            // rptComunicador
-            // 
-            this.rptComunicador.AccessibilityKeyMap = null;
-            this.rptComunicador.Location = new System.Drawing.Point(181, 169);
-            this.rptComunicador.Name = "rptComunicador";
-            this.rptComunicador.Size = new System.Drawing.Size(33, 30);
-            this.rptComunicador.TabIndex = 0;
-            // 
             // timerImprimir
             // 
             this.timerImprimir.Enabled = true;
@@ -690,7 +680,6 @@
         internal System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Button btnIngresoSalida;
         private System.Windows.Forms.Button btncodigosQR;
-        private Telerik.ReportViewer.WinForms.ReportViewer rptComunicador;
         private System.Windows.Forms.Timer timerImprimir;
         private System.Windows.Forms.Timer timerEsc;
     }

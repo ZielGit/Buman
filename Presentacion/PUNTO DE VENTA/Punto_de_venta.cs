@@ -1135,27 +1135,8 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
             parametros.idventa = idventa;
 
             funcion.rptTicketCocina(ref dt, parametros);
-            //************
-
-
-            if (Tiponotas == "General")
-            {
-                var rpt = new Rpedidos();
-                rpt.DataSource = dt;
-                rpt.Tabladetalle.DataSource = dt;
-                rptPedidos.Report = rpt;
-            }
-            else
-            {
-                var rpt = new RpedidonotaInd();
-                rpt.DataSource = dt;
-                rpt.Tabladetalle.DataSource = dt;
-                rptPedidos.Report = rpt;
-            }
-
-            rptPedidos.RefreshReport();
             var funcionImpresoras = new Dimpresoras();
-            funcionImpresoras.ImprimirVarios(rptPedidos.ReportSource, "pedidos");
+            funcionImpresoras.ImprimirVarios(Reporte.Pedido(dt, Tiponotas == "General"), "pedidos");
         }
         private void EditardetalleventaAenviado()
         {
@@ -1351,14 +1332,8 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
             parametros.idventa = idventa;
             var dt = new DataTable();
             funcion.RptComprobVenta(ref dt, parametros);
-            //**********************
-            var rpt = new RcomprobVenta();
-            rpt.TablaDetalle.DataSource = dt;
-            rpt.DataSource = dt;
-            rptPedidos.Report = rpt;
-            rptPedidos.RefreshReport();
             var funcionImpresoras = new Dimpresoras();
-            funcionImpresoras.ImprimirVarios(rptPedidos.ReportSource, "CAJA");
+            funcionImpresoras.ImprimirVarios(Reporte.ComprobanteVenta(dt), "CAJA");
         }
         private void Contadordetalleventa()
         {
@@ -1559,14 +1534,8 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
             var dt = new DataTable();
             parametros.idventa = idventa;
             funcion.RptPrecuenta(ref dt, parametros);
-            //*************
-            var rpt = new Rprecuenta();
-            rpt.DataSource = dt;
-            rpt.TablaDetalle.DataSource = dt;
-            rptPedidos.Report = rpt;
-            rptPedidos.RefreshReport();
             var funcionImpresora = new Dimpresoras();
-            funcionImpresora.ImprimirVarios(rptPedidos.ReportSource, "precuenta");
+            funcionImpresora.ImprimirVarios(Reporte.Precuenta(dt), "precuenta");
 
 
         }
@@ -2074,23 +2043,8 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
                     var dtdv = new DataTable();
                     parametrosdv.idventa = idventaSolicitud;
                     funciondv.rptTicketCocina(ref dtdv, parametrosdv);
-                    if (Tiponotas == "General")
-                    {
-                        var rpt = new Rpedidos();
-                        rpt.DataSource = dtdv;
-                        rpt.Tabladetalle.DataSource = dtdv;
-                        rptComunicador.Report = rpt;
-                    }
-                    else
-                    {
-                        var rpt = new RpedidonotaInd();
-                        rpt.DataSource = dtdv;
-                        rpt.Tabladetalle.DataSource = dtdv;
-                        rptComunicador.Report = rpt;
-                    }
-                    rptComunicador.RefreshReport();
                     var funcionImpresoras = new Dimpresoras();
-                    funcionImpresoras.ImprimirVarios(rptComunicador.ReportSource, "pedidos");
+                    funcionImpresoras.ImprimirVarios(Reporte.Pedido(dtdv, Tiponotas == "General"), "pedidos");
                     EliminarSolImpri();
 
                     idventaSolicitud = 0;

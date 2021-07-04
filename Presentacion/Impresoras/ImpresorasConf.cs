@@ -197,11 +197,8 @@ namespace Buman.Presentacion.Impresoras
         }
         private void ProbarImpresora()
         {
-            var rpt = new Pruebaimpresora();
-            rptPruebas.Report = rpt;
-            rptPruebas.RefreshReport();
             var funcionReporte = new Dimpresoras();
-            funcionReporte.ProbarImpresoras(rptPruebas.ReportSource, Impresora);  
+            funcionReporte.ProbarImpresoras(Reporte.PruebaImpresora(Impresora), Impresora);  
         }
 
         private void B_Click1(object sender, EventArgs e)

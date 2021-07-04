@@ -72,7 +72,6 @@ namespace Buman.Presentacion.Caja
             this.Panel7 = new System.Windows.Forms.Panel();
             this.lbldineroTotalCaja = new System.Windows.Forms.Label();
             this.Label45 = new System.Windows.Forms.Label();
-            this.rptCierre = new Telerik.ReportViewer.WinForms.ReportViewer();
             this.panel1.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             this.Panel9.SuspendLayout();
@@ -619,16 +618,6 @@ namespace Buman.Presentacion.Caja
             this.Label45.Text = "Deberia haber en caja";
             this.Label45.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // rptCierre
-            // 
-            this.rptCierre.AccessibilityKeyMap = null;
-            this.rptCierre.Location = new System.Drawing.Point(607, 224);
-            this.rptCierre.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.rptCierre.Name = "rptCierre";
-            this.rptCierre.Size = new System.Drawing.Size(47, 28);
-            this.rptCierre.TabIndex = 622;
-            this.rptCierre.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview;
-            // 
             // CierreCaja
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -646,7 +635,6 @@ namespace Buman.Presentacion.Caja
             this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.rptCierre);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -716,6 +704,5 @@ namespace Buman.Presentacion.Caja
         internal System.Windows.Forms.Panel Panel11;
         internal System.Windows.Forms.Label Label37;
         internal System.Windows.Forms.Panel Panel10;
-        private Telerik.ReportViewer.WinForms.ReportViewer rptCierre;
     }
 }

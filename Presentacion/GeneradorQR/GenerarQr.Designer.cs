@@ -37,7 +37,7 @@ namespace Buman.Presentacion.GeneradorQR
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.txtIp = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.reportViewer1 = new Telerik.ReportViewer.WinForms.ReportViewer();
+            this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -135,13 +135,11 @@ namespace Buman.Presentacion.GeneradorQR
             // 
             // reportViewer1
             // 
-            this.reportViewer1.AccessibilityKeyMap = null;
             this.reportViewer1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.reportViewer1.Location = new System.Drawing.Point(0, 71);
             this.reportViewer1.Name = "reportViewer1";
             this.reportViewer1.Size = new System.Drawing.Size(1024, 455);
             this.reportViewer1.TabIndex = 605;
-            this.reportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview;
             this.reportViewer1.Visible = false;
             // 
             // GenerarQr
@@ -174,6 +172,6 @@ namespace Buman.Presentacion.GeneradorQR
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.TextBox txtIp;
         internal System.Windows.Forms.Label label2;
-        private Telerik.ReportViewer.WinForms.ReportViewer reportViewer1;
+        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
     }
 }

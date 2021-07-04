@@ -586,23 +586,8 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
                     var dtdv = new DataTable();
                     parametrosdv.idventa = idventa;
                     funciondv.rptTicketCocina(ref dtdv, parametrosdv);
-                    if (Tiponotas == "General")
-                    {
-                        var rpt = new Rpedidos();
-                        rpt.DataSource = dtdv;
-                        rpt.Tabladetalle.DataSource = dtdv;
-                        rptComunicador.Report = rpt;
-                    }
-                    else
-                    {
-                        var rpt = new RpedidonotaInd();
-                        rpt.DataSource = dtdv;
-                        rpt.Tabladetalle.DataSource = dtdv;
-                        rptComunicador.Report = rpt;
-                    }
-                    rptComunicador.RefreshReport();
                     var funcionImpresoras = new Dimpresoras();
-                    funcionImpresoras.ImprimirVarios(rptComunicador.ReportSource, "pedidos");
+                    funcionImpresoras.ImprimirVarios(Reporte.Pedido(dtdv, Tiponotas == "General"), "pedidos");
                     EliminarSolImpri();
                     dibujarMESAS();
                     idventa = 0;

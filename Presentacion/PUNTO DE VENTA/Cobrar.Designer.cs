@@ -34,7 +34,6 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
             this.Label1 = new System.Windows.Forms.Label();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.reportViewer1 = new Telerik.ReportViewer.WinForms.ReportViewer();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.btnTecladoNum = new UIDC.UI_TecladoNumerico();
             this.btnguardar = new System.Windows.Forms.Button();
@@ -80,7 +79,6 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
             this.panelReport.Controls.Add(this.Label1);
             this.panelReport.Controls.Add(this.btnAceptar);
             this.panelReport.Controls.Add(this.pictureBox2);
-            this.panelReport.Controls.Add(this.reportViewer1);
             this.panelReport.Location = new System.Drawing.Point(515, 339);
             this.panelReport.Name = "panelReport";
             this.panelReport.Size = new System.Drawing.Size(231, 42);
@@ -127,16 +125,6 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 638;
             this.pictureBox2.TabStop = false;
-            // 
-            // reportViewer1
-            // 
-            this.reportViewer1.AccessibilityKeyMap = null;
-            this.reportViewer1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.reportViewer1.Location = new System.Drawing.Point(0, 0);
-            this.reportViewer1.Name = "reportViewer1";
-            this.reportViewer1.Size = new System.Drawing.Size(467, 42);
-            this.reportViewer1.TabIndex = 637;
-            this.reportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview;
             // 
             // flowLayoutPanel1
             // 
@@ -402,7 +390,6 @@ namespace Buman.Presentacion.PUNTO_DE_VENTA
         internal System.Windows.Forms.Label Label1;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.PictureBox pictureBox2;
-        private Telerik.ReportViewer.WinForms.ReportViewer reportViewer1;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
         private UIDC.UI_TecladoNumerico btnTecladoNum;
         internal System.Windows.Forms.Button btnguardar;

@@ -27,12 +27,8 @@ namespace Buman.Presentacion.GeneradorQR
             var dt = new DataTable();
             var funcion = new Dmesas();
             funcion.RptcodigosQR(ref dt,txtIp.Text);
-            var rpt = new Rcodigosqr();
-            rpt.DataSource = dt;
             reportViewer1.Visible = true;
-            reportViewer1.Report = rpt;
-            reportViewer1.RefreshReport();
-
+            Reporte.CodigosQr(reportViewer1, dt);
         }
         private void ObtenerIp()
         {

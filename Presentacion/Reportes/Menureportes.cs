@@ -28,16 +28,20 @@ namespace Buman.Presentacion.Reportes
             chekFiltros.Checked = false;
             PanelFiltros.Visible = false;
         }
+        private string HastaHoy()
+        {
+            return "Hasta el " + DateTime.Now.ToString("dd/MM/yyyy");
+        }
+        private string EntreFechas()
+        {
+            return "Del " + TXTFI.Value.ToString("dd/MM/yyyy") + " al " + TXTFF.Value.ToString("dd/MM/yyyy");
+        }
         private void ReporteResumenVentasHoy()
         {
             var dt = new DataTable();
             var funcion = new Dventas();
             funcion.RptresumenventasHoy(ref dt);
-            var rpt = new Rresumenventas();
-            rpt.DataSource = dt;
-            rpt.table1.DataSource = dt;
-            reportViewer1.Report = rpt;
-            reportViewer1.RefreshReport();
+            Reporte.ResumenVentas(reportViewer1, dt, HastaHoy(), "Todos");
         }
 
         private void chekFiltros_CheckedChanged(object sender, EventArgs e)
@@ -79,11 +83,7 @@ namespace Buman.Presentacion.Reportes
             var funcion = new Dventas();
             parametros.Id_usuario = Idusuario;
             funcion.RptresumenventasFechasUsuarios(ref dt, TXTFI.Value, TXTFF.Value, parametros);
-            var rpt = new Rresumenventas();
-            rpt.table1.DataSource = dt;
-            rpt.DataSource = dt;
-            reportViewer1.Report = rpt;
-            reportViewer1.RefreshReport();
+            Reporte.ResumenVentas(reportViewer1, dt, EntreFechas(), txtEmpleado.Text);
 
         }
         private void RptresumenventasFechas()
@@ -91,11 +91,7 @@ namespace Buman.Presentacion.Reportes
             var dt = new DataTable();
             var funcion = new Dventas();
             funcion.RptresumenventasFechas(ref dt, TXTFI.Value, TXTFF.Value);
-            var rpt = new Rresumenventas();
-            rpt.DataSource = dt;
-            rpt.table1.DataSource = dt;
-            reportViewer1.Report = rpt;
-            reportViewer1.RefreshReport();
+            Reporte.ResumenVentas(reportViewer1, dt, EntreFechas(), "Todos");
         }
         private void btnResumenVentas_Click(object sender, EventArgs e)
         {
@@ -167,11 +163,7 @@ namespace Buman.Presentacion.Reportes
             parametros.Id_usuario = Idusuario;
             funcion.RptresumenventasHoyUsuario(ref dt, parametros);
 
-            var rpt = new Rresumenventas();
-            rpt.table1.DataSource = dt;
-            rpt.DataSource = dt;
-            reportViewer1.Report = rpt;
-            reportViewer1.RefreshReport();
+            Reporte.ResumenVentas(reportViewer1, dt, HastaHoy(), txtEmpleado.Text);
         }
 
         private void txtEmpleado_SelectedIndexChanged(object sender, EventArgs e)
@@ -199,11 +191,7 @@ namespace Buman.Presentacion.Reportes
             var funcion = new Ddetalleventas();
             var dt = new DataTable();
             funcion.RptproductosmasV(ref dt);
-            var rpt = new Rproductosmasv();
-            rpt.table1.DataSource = dt;
-            rpt.DataSource = dt;
-            reportViewer2.Report = rpt;
-            reportViewer2.RefreshReport();
+            Reporte.ProductosMasVendidos(reportViewer2, dt);
         }
 
         private void Menureportes_Load(object sender, EventArgs e)

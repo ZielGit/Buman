@@ -156,13 +156,8 @@ namespace Buman.Presentacion.Caja
             var funcion = new DmovimientoCaja();
             var dt = new DataTable();
             funcion.Rptcierrecaja(ref dt);
-            //*****
-            var rpt = new Rcierrecaja();
-            rpt.DataSource = dt;
-            rptCierre.Report = rpt;
-            rptCierre.RefreshReport();
             var funcionImpresoras = new Dimpresoras();
-            funcionImpresoras.ImprimirVarios(rptCierre.ReportSource, "CAJA");
+            funcionImpresoras.ImprimirVarios(Reporte.CierreCaja(dt), "CAJA");
         }
         private void CerrarCaja()
         {

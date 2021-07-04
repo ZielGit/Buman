@@ -36,7 +36,6 @@ namespace Buman.Presentacion.Impresoras
             this.panel_Bienvenida = new System.Windows.Forms.Panel();
             this.Label3 = new System.Windows.Forms.Label();
             this.PanelImpresoras = new System.Windows.Forms.FlowLayoutPanel();
-            this.rptPruebas = new Telerik.ReportViewer.WinForms.ReportViewer();
             this.Panel1.SuspendLayout();
             this.panel_Bienvenida.SuspendLayout();
             this.SuspendLayout();
@@ -102,21 +101,11 @@ namespace Buman.Presentacion.Impresoras
             this.PanelImpresoras.TabIndex = 1;
             this.PanelImpresoras.Visible = false;
             // 
-            // rptPruebas
-            // 
-            this.rptPruebas.AccessibilityKeyMap = null;
-            this.rptPruebas.Location = new System.Drawing.Point(562, 446);
-            this.rptPruebas.Name = "rptPruebas";
-            this.rptPruebas.Size = new System.Drawing.Size(224, 61);
-            this.rptPruebas.TabIndex = 8;
-            this.rptPruebas.Visible = false;
-            // 
             // ImpresorasConf
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(885, 519);
-            this.Controls.Add(this.rptPruebas);
             this.Controls.Add(this.PanelImpresoras);
             this.Controls.Add(this.panel_Bienvenida);
             this.Controls.Add(this.Panel1);
@@ -140,6 +129,5 @@ namespace Buman.Presentacion.Impresoras
         internal System.Windows.Forms.Panel panel_Bienvenida;
         internal System.Windows.Forms.Label Label3;
         internal System.Windows.Forms.FlowLayoutPanel PanelImpresoras;
-        private Telerik.ReportViewer.WinForms.ReportViewer rptPruebas;
     }
 }

@@ -37,7 +37,7 @@ namespace Buman.Presentacion.Reportes
             this.panel2 = new System.Windows.Forms.Panel();
             this.PictureBox4 = new System.Windows.Forms.PictureBox();
             this.panelVentas = new System.Windows.Forms.Panel();
-            this.reportViewer1 = new Telerik.ReportViewer.WinForms.ReportViewer();
+            this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
             this.panelCondicionales = new System.Windows.Forms.Panel();
             this.PanelEmpleado = new System.Windows.Forms.Panel();
             this.txtEmpleado = new System.Windows.Forms.ComboBox();
@@ -59,7 +59,7 @@ namespace Buman.Presentacion.Reportes
             this.btnEmpleado = new System.Windows.Forms.Button();
             this.PVentasPorempleado = new System.Windows.Forms.Panel();
             this.panelProductos = new System.Windows.Forms.Panel();
-            this.reportViewer2 = new Telerik.ReportViewer.WinForms.ReportViewer();
+            this.reportViewer2 = new Microsoft.Reporting.WinForms.ReportViewer();
             this.panel1.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -162,13 +162,11 @@ namespace Buman.Presentacion.Reportes
             // 
             // reportViewer1
             // 
-            this.reportViewer1.AccessibilityKeyMap = null;
             this.reportViewer1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.reportViewer1.Location = new System.Drawing.Point(0, 187);
             this.reportViewer1.Name = "reportViewer1";
             this.reportViewer1.Size = new System.Drawing.Size(806, 350);
             this.reportViewer1.TabIndex = 4;
-            this.reportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview;
             // 
             // panelCondicionales
             // 
@@ -438,7 +436,6 @@ namespace Buman.Presentacion.Reportes
             // 
             // reportViewer2
             // 
-            this.reportViewer2.AccessibilityKeyMap = null;
             this.reportViewer2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.reportViewer2.Location = new System.Drawing.Point(0, 0);
             this.reportViewer2.Name = "reportViewer2";
@@ -508,9 +505,9 @@ namespace Buman.Presentacion.Reportes
         internal System.Windows.Forms.Panel panel5;
         internal System.Windows.Forms.Button btnEmpleado;
         internal System.Windows.Forms.Panel PVentasPorempleado;
-        private Telerik.ReportViewer.WinForms.ReportViewer reportViewer1;
+        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
         internal System.Windows.Forms.Button btnProductos;
         private System.Windows.Forms.Panel panelProductos;
-        private Telerik.ReportViewer.WinForms.ReportViewer reportViewer2;
+        private Microsoft.Reporting.WinForms.ReportViewer reportViewer2;
     }
 }

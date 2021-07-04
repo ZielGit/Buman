@@ -7,7 +7,7 @@ using System.Drawing.Printing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Telerik.Reporting.Processing;
+using Microsoft.Reporting.WinForms;
 
 namespace Buman.Datos
 {
@@ -112,52 +112,55 @@ namespace Buman.Datos
                 CONEXIONMAESTRA.cerrar();
             }
         }
-        public void ProbarImpresoras(Telerik.Reporting.ReportSource reporte, string Impresora)
+        public void ProbarImpresoras(LocalReport reporte, string Impresora)
         {
-            var documento = new PrintDocument();
-            documento.PrinterSettings.PrinterName = Impresora;
-            if (documento.PrinterSettings.IsValid)
-            {
-                var configuracionImpresora = new PrinterSettings();
-                configuracionImpresora.PrinterName = Impresora;
-                var procesoReporte = new ReportProcessor();
-                procesoReporte.PrintReport(reporte, configuracionImpresora);
-            }
-
+            Imprimir(reporte, new[] { Impresora });
         }
-        public void ImprimirVarios(Telerik.Reporting.ReportSource reporte, string Codigo)
+        // Imprime en todas las impresoras del área y libera el reporte
+        public void ImprimirVarios(LocalReport reporte, string Codigo)
         {
-            var funcion = new Dimpresoras();
             var dt = new DataTable();
             var parametros = new Lareasimpresion();
             parametros.Codigo = Codigo;
-            funcion.mostrarImpresorasAreaCod(ref dt, parametros);
-            int contador = 0;
-            contador = dt.Rows.Count;
-            string Impresora;
-            if (contador > 0)
+            mostrarImpresorasAreaCod(ref dt, parametros);
+            Imprimir(reporte, dt.AsEnumerable().Select(fila => fila["Impresora"].ToString()));
+        }
+        private void Imprimir(LocalReport reporte, IEnumerable<string> nombres)
+        {
+            using (reporte)
             {
-                foreach (DataRow row in dt.Rows)
+                var impresoras = nombres.Select(nombre => new PrinterSettings { PrinterName = nombre }).Where(i => i.IsValid).ToList();
+                if (impresoras.Count == 0)
                 {
-                    Impresora = row["Impresora"].ToString();
-                    var documento = new PrintDocument();
-                    documento.PrinterSettings.PrinterName = Impresora;
-                    if (documento.PrinterSettings.IsValid)
+                    return;
+                }
+                try
+                {
+                    using (var ticket = new ImpresionTicket(reporte))
                     {
-                        var configuracionImpresora = new PrinterSettings();
-                        configuracionImpresora.PrinterName = Impresora;
-                        var procesoReporte = new ReportProcessor();
-                        procesoReporte.PrintReport(reporte, configuracionImpresora);
+                        foreach (var impresora in impresoras)
+                        {
+                            try
+                            {
+                                ticket.Imprimir(impresora);
+                            }
+                            catch (Exception ex)
+                            {
+                                MostrarErrorImpresion("No se pudo imprimir en " + impresora.PrinterName, ex);
+                            }
+                        }
                     }
                 }
-
+                catch (Exception ex)
+                {
+                    MostrarErrorImpresion("No se pudo preparar la impresión", ex);
+                }
             }
-            //else
-            //{
-            //    MessageBox.Show("No hay impresoras agregadas");
-            //}
-
-
+        }
+        private void MostrarErrorImpresion(string mensaje, Exception ex)
+        {
+            // El detalle del error de un reporte viene en las excepciones internas
+            MessageBox.Show(mensaje + ":" + Environment.NewLine + Environment.NewLine + ex.GetBaseException().Message, "Impresión", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

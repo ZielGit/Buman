@@ -65,7 +65,6 @@
             this.label9 = new System.Windows.Forms.Label();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.reportViewer1 = new Telerik.ReportViewer.WinForms.ReportViewer();
             this.btnguardar = new System.Windows.Forms.Button();
             this.lbltotal = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
@@ -113,7 +112,6 @@
             this.datalistadoPedidos = new System.Windows.Forms.DataGridView();
             this.Iddetalleventa = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Importe = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.rptPedidos = new Telerik.ReportViewer.WinForms.ReportViewer();
             this.panelNotas = new System.Windows.Forms.Panel();
             this.lblNota = new System.Windows.Forms.Label();
             this.panel30 = new System.Windows.Forms.Panel();
@@ -168,7 +166,6 @@
             this.btncuentaatras = new System.Windows.Forms.Button();
             this.panel6 = new System.Windows.Forms.Panel();
             this.PictureBox2 = new System.Windows.Forms.PictureBox();
-            this.rptComunicador = new Telerik.ReportViewer.WinForms.ReportViewer();
             this.lblMesa = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.PictureBox1 = new System.Windows.Forms.PictureBox();
@@ -672,7 +669,6 @@
             this.panelReport.Controls.Add(this.label9);
             this.panelReport.Controls.Add(this.btnAceptar);
             this.panelReport.Controls.Add(this.pictureBox3);
-            this.panelReport.Controls.Add(this.reportViewer1);
             this.panelReport.Location = new System.Drawing.Point(515, 214);
             this.panelReport.Name = "panelReport";
             this.panelReport.Size = new System.Drawing.Size(231, 167);
@@ -719,16 +715,6 @@
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox3.TabIndex = 638;
             this.pictureBox3.TabStop = false;
-            // 
-            // reportViewer1
-            // 
-            this.reportViewer1.AccessibilityKeyMap = null;
-            this.reportViewer1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.reportViewer1.Location = new System.Drawing.Point(0, 0);
-            this.reportViewer1.Name = "reportViewer1";
-            this.reportViewer1.Size = new System.Drawing.Size(467, 167);
-            this.reportViewer1.TabIndex = 637;
-            this.reportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview;
             // 
             // btnguardar
             // 
@@ -1370,7 +1356,6 @@
             // 
             this.panel29.Controls.Add(this.richTextBox1);
             this.panel29.Controls.Add(this.datalistadoPedidos);
-            this.panel29.Controls.Add(this.rptPedidos);
             this.panel29.Location = new System.Drawing.Point(3, 319);
             this.panel29.Name = "panel29";
             this.panel29.Size = new System.Drawing.Size(265, 11);
@@ -1413,14 +1398,6 @@
             this.Importe.HeaderText = "Importe";
             this.Importe.Name = "Importe";
             this.Importe.ReadOnly = true;
-            // 
-            // rptPedidos
-            // 
-            this.rptPedidos.AccessibilityKeyMap = null;
-            this.rptPedidos.Location = new System.Drawing.Point(151, 101);
-            this.rptPedidos.Name = "rptPedidos";
-            this.rptPedidos.Size = new System.Drawing.Size(89, 51);
-            this.rptPedidos.TabIndex = 2;
             // 
             // panelNotas
             // 
@@ -2030,7 +2007,6 @@
             // panel6
             // 
             this.panel6.Controls.Add(this.PictureBox2);
-            this.panel6.Controls.Add(this.rptComunicador);
             this.panel6.Controls.Add(this.lblMesa);
             this.panel6.Controls.Add(this.label19);
             this.panel6.Controls.Add(this.PictureBox1);
@@ -2051,14 +2027,6 @@
             this.PictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.PictureBox2.TabIndex = 5;
             this.PictureBox2.TabStop = false;
-            // 
-            // rptComunicador
-            // 
-            this.rptComunicador.AccessibilityKeyMap = null;
-            this.rptComunicador.Location = new System.Drawing.Point(173, 14);
-            this.rptComunicador.Name = "rptComunicador";
-            this.rptComunicador.Size = new System.Drawing.Size(11, 13);
-            this.rptComunicador.TabIndex = 11;
             // 
             // lblMesa
             // 
@@ -2295,13 +2263,11 @@
         private System.Windows.Forms.Panel panel30;
         internal System.Windows.Forms.Label label35;
         internal System.Windows.Forms.Button btnNotas;
-        private Telerik.ReportViewer.WinForms.ReportViewer rptPedidos;
         private System.Windows.Forms.Panel panelCobro;
         private System.Windows.Forms.Panel panelReport;
         internal System.Windows.Forms.Label label9;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.PictureBox pictureBox3;
-        private Telerik.ReportViewer.WinForms.ReportViewer reportViewer1;
         private UIDC.UI_TecladoNumerico btnTecladoEfectivo;
         internal System.Windows.Forms.Button btnguardar;
         internal System.Windows.Forms.Label lbltotal;
@@ -2350,7 +2316,6 @@
         private UIDC.UI_MaterialToggle IndicadorTema;
         internal System.Windows.Forms.Label txtacumulado;
         private System.Windows.Forms.Timer timerImprimir;
-        private Telerik.ReportViewer.WinForms.ReportViewer rptComunicador;
         private System.Windows.Forms.Timer timerEsc;
     }
 }
