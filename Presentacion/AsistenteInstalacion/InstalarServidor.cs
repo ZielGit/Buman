@@ -9,7 +9,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Xml;
 
 namespace Buman.Presentacion.AsistenteInstalacion
 {
@@ -26,7 +25,6 @@ namespace Buman.Presentacion.AsistenteInstalacion
         private const int IntentosConexion = 20;
         private const int EsperaEntreIntentosMs = 10000;
 
-        private readonly Logica.AES aes = new Logica.AES();
         private readonly Stopwatch reloj = new Stopwatch();
         private string nombre_del_equipo_usuario;
         private string ultimoErrorConexion = "";
@@ -256,7 +254,7 @@ namespace Buman.Presentacion.AsistenteInstalacion
 
         private void Finalizar(string cadenaConexion)
         {
-            SavetoXML(aes.Encrypt(cadenaConexion, Logica.Desencryptacion.appPwdUnique, 256));
+            Logica.Desencryptacion.GuardarConexion(cadenaConexion);
             if (cerrado)
             {
                 return;
@@ -267,25 +265,6 @@ namespace Buman.Presentacion.AsistenteInstalacion
             Application.Restart();
             // Program.Main vuelve a llamar a Application.Run y dejaría este proceso abierto
             Environment.Exit(0);
-        }
-
-        public void SavetoXML(object dbcnString)
-        {
-            XmlDocument doc = new XmlDocument();
-            if (File.Exists("ConnectionString.xml"))
-            {
-                doc.Load("ConnectionString.xml");
-            }
-            else
-            {
-                doc.LoadXml("<database DBcnString=\"\"></database>");
-            }
-            doc.DocumentElement.Attributes[0].Value = Convert.ToString(dbcnString);
-            using (XmlTextWriter writer = new XmlTextWriter("ConnectionString.xml", null))
-            {
-                writer.Formatting = Formatting.Indented;
-                doc.Save(writer);
-            }
         }
 
         private static bool ExisteBase(string cadena, string baseDatos)

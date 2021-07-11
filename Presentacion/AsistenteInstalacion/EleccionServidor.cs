@@ -9,7 +9,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using System.Xml;
 
 namespace Buman.Presentacion.AsistenteInstalacion
 {
@@ -19,8 +18,8 @@ namespace Buman.Presentacion.AsistenteInstalacion
         {
             InitializeComponent();
         }
+
         int Idusuario;
-        private Logica.AES aes = new Logica.AES();
 
         private void EleccionServidor_Load(object sender, EventArgs e)
         {
@@ -46,6 +45,7 @@ namespace Buman.Presentacion.AsistenteInstalacion
                 probarconexion();
             }
         }
+
         private void probarconexion()
         {
             try
@@ -55,7 +55,7 @@ namespace Buman.Presentacion.AsistenteInstalacion
                 SqlCommand cmd = new SqlCommand("Select Top 1 IdUsuario from Usuarios", conexionManual);
                 Idusuario = Convert.ToInt32(cmd.ExecuteScalar());
                 conexionManual.Close();
-                SavetoXML(aes.Encrypt(txtCadena.Text, Logica.Desencryptacion.appPwdUnique, int.Parse("256")));
+                Logica.Desencryptacion.GuardarConexion(txtCadena.Text);
                 MessageBox.Show("!Listo! - vuelve a abrir el sistema");
                 Dispose();
             }
@@ -66,17 +66,7 @@ namespace Buman.Presentacion.AsistenteInstalacion
             }
           
         }
-        public void SavetoXML(object dbcnString)
-        {
-            XmlDocument doc = new XmlDocument();
-            doc.Load("ConnectionString.xml");
-            XmlElement root = doc.DocumentElement;
-            root.Attributes[0].Value = Convert.ToString(dbcnString);
-            XmlTextWriter writer = new XmlTextWriter("ConnectionString.xml", null);
-            writer.Formatting = Formatting.Indented;
-            doc.Save(writer);
-            writer.Close();
-        }
+
         private void checkUsuario_CheckedChanged(object sender, EventArgs e)
         {
             if (checkUsuario.Checked == true)

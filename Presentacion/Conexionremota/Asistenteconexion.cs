@@ -9,7 +9,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using System.Xml;
 
 namespace Buman.Presentacion.Conexionremota
 {
@@ -19,18 +18,20 @@ namespace Buman.Presentacion.Conexionremota
         {
             InitializeComponent();
         }
+
         private string indicador_de_conexion;
-        private Logica.AES aes = new Logica.AES();
         private string indicador;
         public string cadena_de_conexion;
         int idcaja;
         string serialpc;
         int numerocaja;
+
         private void btnconectar_Click(object sender, EventArgs e)
         {
             conectar_manualmente();
 
         }
+
         public void conectar_manualmente()
         {
             string IP = txtservidor.Text;
@@ -38,7 +39,7 @@ namespace Buman.Presentacion.Conexionremota
             mostrar_conexion();
             if (indicador_de_conexion == "HAY CONEXION")
             {
-                SavetoXML(aes.Encrypt(cadena_de_conexion, Logica.Desencryptacion.appPwdUnique, int.Parse("256")));
+                Logica.Desencryptacion.GuardarConexion(cadena_de_conexion);
                 mostrar_caja_por_serial();
                 if (idcaja > 0)
                 {
@@ -56,6 +57,7 @@ namespace Buman.Presentacion.Conexionremota
                 MessageBox.Show("Sin conexion", "Desconectado", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void Mostrartipocaja()
         {
            
@@ -66,6 +68,7 @@ namespace Buman.Presentacion.Conexionremota
             conexionManual.Close();
            
         }
+
         private void InsertarCajasecundaria()
         {
             try
@@ -84,8 +87,6 @@ namespace Buman.Presentacion.Conexionremota
                 da.ExecuteNonQuery();
                 conexionManual.Close();
 
-               
-
                 Label3.Text = "!Conectado!";
                 MessageBox.Show("Conexion Correcta. Vuelve a Abrir el Sistema", "Conexion Exitosa", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Dispose();
@@ -94,13 +95,10 @@ namespace Buman.Presentacion.Conexionremota
             {
                 MessageBox.Show("InsertarCajasecundaria", ex.Message);
             }
-
-
-
         }
+
         private void mostrar_caja_por_serial()
         {
-           
             try
             {
                 DataTable dt = new DataTable();
@@ -124,6 +122,7 @@ namespace Buman.Presentacion.Conexionremota
             }
 
         }
+
         public void mostrar_conexion()
         {
             DataTable dt = new DataTable();
@@ -143,17 +142,6 @@ namespace Buman.Presentacion.Conexionremota
                 indicador_de_conexion = "NO HAY CONEXION";
             }
         }
-        public void SavetoXML(object dbcnString)
-        {
-            XmlDocument doc = new XmlDocument();
-            doc.Load("ConnectionString.xml");
-            XmlElement root = doc.DocumentElement;
-            root.Attributes.Item(0).Value = Convert.ToString(dbcnString);
-            XmlTextWriter writer = new XmlTextWriter("ConnectionString.xml", null);
-            writer.Formatting = Formatting.Indented;
-            doc.Save(writer);
-            writer.Close();
-        }
 
         private void Asistenteconexion_Load(object sender, EventArgs e)
         {
@@ -161,4 +149,3 @@ namespace Buman.Presentacion.Conexionremota
         }
     }
 }
-

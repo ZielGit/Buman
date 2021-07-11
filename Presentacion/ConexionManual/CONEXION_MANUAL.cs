@@ -6,46 +6,30 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using System.Xml;
 using System.Data.SqlClient;
 namespace Buman.Presentacion
 {
     public partial class CONEXION_MANUAL : Form
     {
-        private Logica.AES aes = new Logica.AES();
         int idtabla;
+
         public CONEXION_MANUAL()
         {
             InitializeComponent();
         }
-        public void SavetoXML(Object dbcnString)
-        {
-            XmlDocument doc = new XmlDocument();
-            doc.Load("ConnectionString.xml");
-            XmlElement root = doc.DocumentElement;
-            root.Attributes[0].Value = Convert.ToString(dbcnString);
-            XmlTextWriter writer = new XmlTextWriter("ConnectionString.xml", null);
-            writer.Formatting = Formatting.Indented;
-            doc.Save(writer);
-            writer.Close();
-        }
-        string dbcnString;
+
         public void ReadfromXML()
         {
-        try
+            try
             {
-
-                XmlDocument doc = new XmlDocument();
-                doc.Load("ConnectionString.xml");
-                XmlElement root = doc.DocumentElement;
-                dbcnString = root.Attributes[0].Value;
-                txtCnString.Text = (aes.Decrypt(dbcnString, Logica.Desencryptacion.appPwdUnique, int.Parse("256")));
+                txtCnString.Text = Convert.ToString(Logica.Desencryptacion.checkServer());
             }
             catch (System.Security.Cryptography.CryptographicException ex)
             {
 
             }
         }
+
         private void CONEXION_MANUAL_Load(object sender, EventArgs e)
         {
             ReadfromXML();
@@ -55,9 +39,10 @@ namespace Buman.Presentacion
         {
             comprobar_conexion();
         }
+
         private void comprobar_conexion()
         {
-                SqlConnection con = new SqlConnection();
+            SqlConnection con = new SqlConnection();
             try
             {
                 con.ConnectionString = txtCnString.Text;
@@ -65,7 +50,7 @@ namespace Buman.Presentacion
                 con.Open();
                 idtabla =Convert.ToInt32(com.ExecuteScalar());
                 con.Close();
-                 SavetoXML(aes.Encrypt(txtCnString.Text, Logica.Desencryptacion.appPwdUnique, int.Parse("256")));
+                Logica.Desencryptacion.GuardarConexion(txtCnString.Text);
                 MessageBox.Show("Coneccion realizada correctamente", "Conexion", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Application.Exit();
 
