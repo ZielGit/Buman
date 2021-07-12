@@ -7,13 +7,12 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Buman.Presentacion.Serializacion;
 using Buman.Presentacion.Reportes;
 using Buman.Presentacion.Empresaconfig;
 using Buman.Datos;
-using System.IO;
-using System.Data.SqlClient;
 using Buman.Presentacion.Licencia;
 
 namespace Buman.Presentacion.Configuraciones
@@ -24,17 +23,15 @@ namespace Buman.Presentacion.Configuraciones
         {
             InitializeComponent();
         }
-        string Servidor = @".\SQLEXPRESS";
-        string txtRuta;
-        string txtsoftware = "buman";
-        string Base_De_datos = "BASEBRIRESTCSHARP";
-        string ruta;
+
         string tipocaja;
+
         private void Menu_de_configuraciones_Load(object sender, EventArgs e)
         {
             centrar_panel_contenedor();
             Mostrartipocaja();
         }
+
         private void Mostrartipocaja()
         {
             var funcion = new Dcaja();
@@ -48,9 +45,9 @@ namespace Buman.Presentacion.Configuraciones
                 btnrestaurar.Visible = false;
             }
         }
+
         private void centrar_panel_contenedor()
         {
-
             PanelContenedor.Location = new Point((panel1.Width - PanelContenedor.Width) / 2, (panel1.Height - PanelContenedor.Height) / 2);
         }
 
@@ -59,7 +56,6 @@ namespace Buman.Presentacion.Configuraciones
             Dispose();
             var frm = new PUNTO_DE_VENTA.Visor_de_mesas();
             frm.ShowDialog();
-
         }
 
         private void btnmesas_Click(object sender, EventArgs e)
@@ -110,138 +106,85 @@ namespace Buman.Presentacion.Configuraciones
             frm.ShowDialog();
         }
 
-        private void btncopia_Click(object sender, EventArgs e)
+        private async void btncopia_Click(object sender, EventArgs e)
         {
-            generarCopia();
+            string carpeta = CarpetaDeCopias();
+            string archivo = null;
+            if (await EjecutarEnEspera(() => archivo = new DcopiasBd().GenerarCopia(carpeta), "No se generó la copia de seguridad."))
+            {
+                MessageBox.Show("Copia de seguridad generada en: " + archivo, "Copia de seguridad", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
-        private void mostrarempresa()
+
+        private string CarpetaDeCopias()
         {
             var dt = new DataTable();
-
-            Dempresa funcion = new Dempresa();
-            funcion.mostrarempresa(ref dt);
-            txtRuta = dt.Rows[0][7].ToString();
+            new Dempresa().mostrarempresa(ref dt);
+            return dt.Rows.Count > 0 ? dt.Rows[0]["Carpeta_para_copias_de_seguridad"].ToString() : "";
         }
-        private void generarCopia()
+
+        private async void btnrestaurar_Click(object sender, EventArgs e)
         {
-            mostrarempresa();
+            dlg.FileName = "";
+            dlg.Filter = "Copia de seguridad|*.bak";
+            dlg.Title = "Elegir copia de seguridad";
+            if (dlg.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+            string ruta = dlg.FileName;
+            DialogResult pregunta = MessageBox.Show("Se reemplazarán los datos actuales por los de esta copia:" + Environment.NewLine + ruta + Environment.NewLine + Environment.NewLine +
+                "Lo registrado después de esa copia dejará de verse. Antes se guardará una copia de los datos actuales. ¿Desea continuar?",
+                "Restauración de base de datos", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (pregunta != DialogResult.Yes)
+            {
+                return;
+            }
+
+            string copiaPrevia = null;
+            bool cajaActualizada = false;
+            if (!await EjecutarEnEspera(() =>
+                {
+                    copiaPrevia = new DcopiasBd().RestaurarBd(ruta);
+                    cajaActualizada = new Dcaja().ReemplazarSerialPc();
+                }, "No se restauró la base de datos."))
+            {
+                return;
+            }
+            string aviso = cajaActualizada ? "" : Environment.NewLine + Environment.NewLine +
+                "No se pudo asociar la caja principal a esta computadora. Si la copia es de otra computadora, es posible que no pueda iniciar sesión.";
+            MessageBox.Show("La base de datos se restauró correctamente. El sistema se reiniciará." + Environment.NewLine + Environment.NewLine +
+                "Los datos anteriores quedaron en:" + Environment.NewLine + copiaPrevia + aviso,
+                "Restauración de base de datos", MessageBoxButtons.OK, cajaActualizada ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+            // Al cerrarse, esta ventana abre la de mesas y eso impediría el reinicio
+            FormClosed -= Menu_de_configuraciones_FormClosed;
+            Application.Restart();
+            // Program.Main vuelve a llamar a Application.Run y dejaría este proceso abierto
+            Environment.Exit(0);
+        }
+
+        // Ejecuta una tarea larga con la ventana bloqueada y muestra el error si falla
+        private async Task<bool> EjecutarEnEspera(Action accion, string mensajeError)
+        {
+            string titulo = Text;
+            Text = "Trabajando... Puede tardar varios minutos. No cierre esta ventana";
+            Enabled = false;
+            UseWaitCursor = true;
             try
             {
-
-                string miCarpeta = "Copias_de_Seguridad_de_" + txtsoftware;
-                if (!System.IO.Directory.Exists(txtRuta + miCarpeta))
-
-                {
-                    System.IO.Directory.CreateDirectory(txtRuta + miCarpeta);
-                }
-                string ruta_completa = txtRuta + miCarpeta;
-                string SubCarpeta = ruta_completa + @"\Respaldo_al_" + DateTime.Now.Day + "_" + (DateTime.Now.Month) + "_" + DateTime.Now.Year + "_" + DateTime.Now.Hour + "_" + DateTime.Now.Minute;
-                try
-                {
-                    System.IO.Directory.CreateDirectory(System.IO.Path.Combine(ruta_completa, SubCarpeta));
-
-                }
-                catch (Exception)
-                {
-
-
-                }
-                try
-                {
-                    var funcion = new Dempresa();
-                    funcion.GenerarCopiaBd(Base_De_datos, SubCarpeta);
-                    MessageBox.Show("Copia de seguridad generada en: " + ruta_completa);
-
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message);
-                }
+                await Task.Run(accion);
+                return true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show("No agregaste una ruta");
-            }
-        }
-
-        private void btnrestaurar_Click(object sender, EventArgs e)
-        {
-            RestaurarBdExpress();
-        }
-        private void RestaurarBdExpress()
-        {
-            dlg.InitialDirectory = "";
-            dlg.Filter = "Backup " + Base_De_datos + "|*.bak";
-            dlg.FilterIndex = 2;
-            dlg.Title = "Cargador de Backup";
-            if (dlg.ShowDialog() == DialogResult.OK)
-            {
-                ruta = Path.GetFullPath(dlg.FileName);
-                DialogResult pregunta = MessageBox.Show("Usted está a punto de restaurar la base de datos," + "asegurese de que el archivo .bak sea reciente, de" + "lo contrario podría perder información y no podrá" + "recuperarla, ¿desea continuar?", "Restauración de base de datos", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (pregunta == DialogResult.Yes)
-                {
-                    SqlConnection cnn = new SqlConnection("Server=" + Servidor + ";database=master; integrated security=yes");
-                    try
-                    {
-                        cnn.Open();
-                        string Proceso = "EXEC msdb.dbo.sp_delete_database_backuphistory @database_name = N'" + Base_De_datos + "' USE [master] ALTER DATABASE [" + Base_De_datos + "] SET SINGLE_USER WITH ROLLBACK IMMEDIATE DROP DATABASE [" + Base_De_datos + "] RESTORE DATABASE " + Base_De_datos + " FROM DISK = N'" + ruta + "' WITH FILE = 1, NOUNLOAD, REPLACE, STATS = 10";
-                        SqlCommand BorraRestaura = new SqlCommand(Proceso, cnn);
-                        BorraRestaura.ExecuteNonQuery();
-                        ReemplazarSerialPc();
-                        MessageBox.Show("La base de datos ha sido restaurada satisfactoriamente! Vuelve a Iniciar El Aplicativo", "Restauración de base de datos", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        Application.Exit();
-
-
-                    }
-                    catch (Exception)
-                    {
-                        RestaurarNoExpress();
-                    }
-                    finally
-                    {
-                        if (cnn.State == ConnectionState.Open)
-                        {
-                            cnn.Close();
-                        }
-
-                    }
-
-
-                }
-            }
-        }
-        private void ReemplazarSerialPc()
-        {
-            var funcion = new Dcaja();
-            funcion.ReemplazarSerialPc();
-        }
-        private void RestaurarNoExpress()
-        {
-            Servidor = ".";
-            SqlConnection cnn = new SqlConnection("Server=" + Servidor + ";database=master; integrated security=yes");
-            try
-            {
-                cnn.Open();
-                string Proceso = "EXEC msdb.dbo.sp_delete_database_backuphistory @database_name = N'" + Base_De_datos + "' USE [master] ALTER DATABASE [" + Base_De_datos + "] SET SINGLE_USER WITH ROLLBACK IMMEDIATE DROP DATABASE [" + Base_De_datos + "] RESTORE DATABASE " + Base_De_datos + " FROM DISK = N'" + ruta + "' WITH FILE = 1, NOUNLOAD, REPLACE, STATS = 10";
-                SqlCommand BorraRestaura = new SqlCommand(Proceso, cnn);
-                BorraRestaura.ExecuteNonQuery();
-                ReemplazarSerialPc();
-                MessageBox.Show("La base de datos ha sido restaurada satisfactoriamente! Vuelve a Iniciar El Aplicativo", "Restauración de base de datos", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Application.Exit();
-
-
-            }
-            catch (Exception)
-            {
-
+                MessageBox.Show(mensajeError + Environment.NewLine + Environment.NewLine + ex.Message, titulo, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
             finally
             {
-                if (cnn.State == ConnectionState.Open)
-                {
-                    cnn.Close();
-                }
-
+                Text = titulo;
+                UseWaitCursor = false;
+                Enabled = true;
             }
         }
 

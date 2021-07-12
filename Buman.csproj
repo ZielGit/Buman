@@ -76,6 +76,7 @@
     <Compile Include="Datos\Dareasimpresion.cs" />
     <Compile Include="Datos\Dcaja.cs" />
     <Compile Include="Datos\Dclientes.cs" />
+    <Compile Include="Datos\DcopiasBd.cs" />
     <Compile Include="Datos\Dcolores.cs" />
     <Compile Include="Datos\Dconceptos.cs" />
     <Compile Include="Datos\Dconexion.cs" />

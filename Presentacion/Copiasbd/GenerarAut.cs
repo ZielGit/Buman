@@ -7,7 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Buman.Presentacion.Copiasbd
@@ -18,98 +18,74 @@ namespace Buman.Presentacion.Copiasbd
         {
             InitializeComponent();
         }
-        string txtsoftware = "buman";
-        string Base_De_datos = "BASEBRIRESTCSHARP";
+
         int contador = 10;
-        private Thread Hilo;
-        private bool acaba = false;
+        private bool esPrincipal;
+
         private void BtnCerrar_turno_Click(object sender, EventArgs e)
         {
             Application.Exit();
-
         }
 
         private void GenerarAut_Load(object sender, EventArgs e)
         {
             mostrarempresa();
+            try
+            {
+                esPrincipal = new DcopiasBd().EsComputadoraPrincipal();
+            }
+            catch (Exception)
+            {
+                // Sin conexión: el motivo se muestra al intentar la copia
+                esPrincipal = true;
+            }
+            if (!esPrincipal)
+            {
+                Label4.Text = "LA COPIA SE GENERA EN LA COMPUTADORA PRINCIPAL." + Environment.NewLine + "CERRANDO EN:";
+                txtRuta.Text = "";
+            }
             timerContador.Start();
         }
 
-        private void timerContador_Tick(object sender, EventArgs e)
+        private async void timerContador_Tick(object sender, EventArgs e)
         {
             contador -= 1;
             lbltiempo.Text = contador.ToString();
             if (contador == 0)
             {
-                contador = 0;
                 timerContador.Stop();
-                generarCopia();
-
+                if (esPrincipal)
+                {
+                    await GenerarCopia();
+                }
+                Application.Exit();
             }
         }
-        private void generarCopia()
+
+        private async Task GenerarCopia()
         {
-          
+            string carpeta = txtRuta.Text;
+            btncerrar.Enabled = false;
+            Label4.Text = "GENERANDO COPIA DE SEGURIDAD...";
             try
             {
-
-                string miCarpeta = "Copias_de_Seguridad_de_" + txtsoftware;
-                if (!System.IO.Directory.Exists(txtRuta.Text + miCarpeta))
-
-                {
-                    System.IO.Directory.CreateDirectory(txtRuta.Text + miCarpeta);
-                }
-                string ruta_completa = txtRuta.Text + miCarpeta;
-                string SubCarpeta = ruta_completa + @"\Respaldo_al_" + DateTime.Now.Day + "_" + (DateTime.Now.Month) + "_" + DateTime.Now.Year + "_" + DateTime.Now.Hour + "_" + DateTime.Now.Minute;
-                try
-                {
-                    System.IO.Directory.CreateDirectory(System.IO.Path.Combine(ruta_completa, SubCarpeta));
-
-                }
-                catch (Exception)
-                {
-
-
-                }
-                try
-                {
-                    var funcion = new Dempresa();
-                    funcion.GenerarCopiaBd(Base_De_datos, SubCarpeta);
-                    editarRespaldos();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message);
-                }
+                string archivo = await Task.Run(() => new DcopiasBd().GenerarCopia(carpeta));
+                // Si falla, editarRespaldos muestra el error; la copia ya está hecha
+                new Dempresa().editarRespaldos();
+                MessageBox.Show("Copia de seguridad generada en: " + archivo, "Copia de seguridad", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show("No agregaste una ruta");
+                MessageBox.Show("La caja se cerró, pero no se generó la copia de seguridad." + Environment.NewLine + Environment.NewLine + ex.Message,
+                    "Copia de seguridad", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-      
-       
+
         private void mostrarempresa()
         {
             var dt = new DataTable();
-
-            Dempresa funcion = new Dempresa();
-            funcion.mostrarempresa(ref dt);
-            txtRuta.Text = dt.Rows[0][7].ToString();
-            
-        }
-      
-
-        private void editarRespaldos()
-        {
-            Lempresa parametros = new Lempresa();
-            Dempresa funcion = new Dempresa();
-
-            if (funcion.editarRespaldos() == true)
-            {
-                MessageBox.Show("Copia de seguridad generada en: " + txtRuta.Text);
-                Application.Exit();
-            }
+            new Dempresa().mostrarempresa(ref dt);
+            txtRuta.Text = dt.Rows.Count > 0 ? dt.Rows[0]["Carpeta_para_copias_de_seguridad"].ToString() : "";
         }
 
         private void Panel1_Paint(object sender, PaintEventArgs e)

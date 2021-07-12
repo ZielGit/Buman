@@ -9,13 +9,12 @@ using Buman.Logica;
 
 namespace Buman.Datos
 {
-   public class Dempresa
+    public class Dempresa
     {
         public bool editarRespaldos()
         {
             try
             {
-
                 CONEXIONMAESTRA.abrir();
                 SqlCommand cmd = new SqlCommand("editarRespaldos", CONEXIONMAESTRA.conectar);
                 cmd.CommandType = CommandType.StoredProcedure;
@@ -33,27 +32,7 @@ namespace Buman.Datos
                 CONEXIONMAESTRA.cerrar();
             }
         }
-        public void GenerarCopiaBd(string Base_De_datos, string SubCarpeta)
-        {
-            try
-            {
-                string v_nombre_respaldo = Base_De_datos + ".bak";
-                CONEXIONMAESTRA.abrir();
-                SqlCommand cmd = new SqlCommand("BACKUP DATABASE " + Base_De_datos + " TO DISK = '" + SubCarpeta + @"\" + v_nombre_respaldo + "'", CONEXIONMAESTRA.conectar);
-                cmd.ExecuteNonQuery();
-              
-            }
-            catch (Exception)
-            {
 
-
-            }
-            finally
-            {
-                CONEXIONMAESTRA.cerrar();
-            }
-
-        }
         public bool Insertar_EMPRESA(Lempresa parametros)
         {
             try
@@ -84,11 +63,11 @@ namespace Buman.Datos
                 CONEXIONMAESTRA.cerrar();
             }
         }
+
         public void mostrarempresa(ref DataTable dt)
         {
             try
             {
-
                 CONEXIONMAESTRA.abrir();
                 SqlDataAdapter da = new SqlDataAdapter("Select *, Impuesto + ' (' + convert(varchar(50),Porcentaje_impuesto) +'%):' as Impuestounido from EMPRESA", CONEXIONMAESTRA.conectar);
                 da.Fill(dt);
@@ -103,6 +82,7 @@ namespace Buman.Datos
                 CONEXIONMAESTRA.cerrar();
             }
         }
+
         public bool editarEmpresa(Lempresa parametros)
         {
             try
